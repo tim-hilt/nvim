@@ -31,6 +31,31 @@ require("better_escape").setup {
 
 vim.wo.number = true
 
+if vim.env.WSL_DISTRO_NAME then
+   local copy = {
+       "sh", "-c",
+       "iconv -f UTF-8 -t UTF-16LE | clip.exe",
+   }
+   local paste = {
+       "powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
+       '[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); '
+           .. '[Console]::Write((Get-Clipboard -Raw).Replace("`r`n", "`n"))',
+   }
+
+   vim.g.clipboard = {
+       name = "Windows clipboard",
+       copy = {
+           ["+"] = copy,
+           ["*"] = copy,
+       },
+       paste = {
+           ["+"] = paste,
+           ["*"] = paste,
+       },
+       cache_enabled = 0,
+   }
+end
+
 vim.opt.clipboard = "unnamedplus"
 vim.opt.cursorline = true
 vim.opt.undofile = true
