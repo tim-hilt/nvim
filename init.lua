@@ -63,6 +63,7 @@ vim.opt.cursorline = true
 vim.opt.undofile = true
 vim.opt.linebreak = true
 vim.opt.breakindent = true
+vim.opt.scrolloff = 5
 
 vim.opt.expandtab = true
 vim.opt.shiftwidth = 2
