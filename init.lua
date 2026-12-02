@@ -56,6 +56,9 @@ if vim.env.WSL_DISTRO_NAME then
    }
 end
 
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+
 vim.opt.clipboard = "unnamedplus"
 vim.opt.cursorline = true
 vim.opt.undofile = true
