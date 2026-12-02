@@ -139,6 +139,12 @@ vim.keymap.set(
     end
 )
 
+vim.keymap.set(
+    "n",
+    "<leader>.",
+    require("telescope.builtin").buffers
+)
+
 require("nvim-autopairs").setup()
 
 vim.api.nvim_create_autocmd("FileType", {
