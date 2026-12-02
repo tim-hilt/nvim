@@ -6,7 +6,6 @@ vim.pack.add(
         "https://github.com/tpope/vim-sleuth",
         "https://github.com/lewis6991/gitsigns.nvim",
         "https://github.com/windwp/nvim-autopairs",
-        "https://github.com/neogitorg/neogit",
         "https://github.com/nvim-lua/plenary.nvim",
         "https://github.com/nvim-telescope/telescope.nvim",
         "https://github.com/nvim-telescope/telescope-fzf-native.nvim",
@@ -91,7 +90,6 @@ vim.keymap.set(
         vim.cmd(":wa")
     end
 )
-vim.keymap.set("n", "<leader>gg", "<cmd>Neogit<cr>", {desc = "Open Neogit UI"})
 
 local telescope = require("telescope")
 local actions = require("telescope.actions")
